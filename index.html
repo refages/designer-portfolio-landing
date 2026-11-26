@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MARC VOGEL — Архитектор, предметный дизайнер, креативный директор</title>
+<meta name="description" content="Marc Vogel — архитектор, предметный дизайнер и креативный директор. Цюрих / Москва. Избранные проекты, пресса и контакты.">
+<meta name="theme-color" content="#f2f1ed">
+<meta property="og:title" content="MARC VOGEL — The art of shaping space">
+<meta property="og:description" content="Портфолио архитектора, предметного дизайнера и креативного директора.">
+<script>document.documentElement.classList.add('js');</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Mrs+Saint+Delafield&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+<style>
+:root{
+  --paper:#f2f1ed;
+  --ink:#111111;
+  --accent:#9e1b1b;
+  --accent-hi:#d9514c;
+  --mute:#6e6d68;
+  --line:rgba(17,17,17,.16);
+  --pad:clamp(1.1rem,2.6vw,2.75rem);
+  --f-display:'Syne','Inter',system-ui,sans-serif;
+  --f-script:'Mrs Saint Delafield','Snell Roundhand','Apple Chancery',cursive;
+  --f-text:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+html{scroll-behavior:smooth;background:var(--paper);scrollbar-gutter:stable;-webkit-text-size-adjust:100%}
+html.lock{overflow:hidden}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-text);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip;line-height:1.5}
+::selection{background:var(--accent);color:#fff}
+a{color:inherit;text-decoration:none}
+img{display:block}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+section[id],footer[id]{scroll-margin-top:3.5rem}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:fixed;left:1rem;top:-4rem;z-index:200;background:var(--ink);color:#fff;padding:.7rem 1rem;font-size:12px;transition:top .3s}
+.skip:focus{top:1rem}
+
+/* paper grain */
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:95;opacity:.09;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- NAV ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:.8rem var(--pad)}
+.nav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(242,241,237,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);opacity:0;transition:opacity .4s}
+.nav.scrolled::before{opacity:1}
+.logo{position:relative;z-index:2;font-family:var(--f-script);font-size:2.4rem;line-height:1;color:var(--ink);padding-top:.2rem}
+.logo i{font-style:normal;color:var(--accent)}
+.menu{display:flex;gap:.2rem}
+.menu a{display:block;padding:.6rem 1rem;font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:500;transition:background .3s,color .3s}
+.menu a:hover{background:rgba(17,17,17,.08)}
+.menu a.active{background:var(--ink);color:#fff}
+.burger{display:none;position:relative;z-index:2;align-items:center;gap:.7rem;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;padding:.6rem 0;cursor:pointer;background:none;border:0;color:var(--ink)}
+.burger-icon{position:relative;width:22px;height:10px;display:block}
+.burger-icon i{position:absolute;left:0;right:0;height:1.5px;background:var(--ink);transition:transform .5s var(--ease),top .5s var(--ease)}
+.burger-icon i:nth-child(1){top:0}.burger-icon i:nth-child(2){top:8px}
+.burger[aria-expanded="true"] .burger-icon i:nth-child(1){top:4px;transform:rotate(45deg)}
+.burger[aria-expanded="true"] .burger-icon i:nth-child(2){top:4px;transform:rotate(-45deg)}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;padding:5.6rem var(--pad) 0;overflow:hidden}
+.hero-meta{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--mute);padding-bottom:clamp(.8rem,2vw,1.6rem)}
+.hm-live{display:inline-flex;align-items:center;gap:.55rem;color:var(--ink)}
+.hm-live i{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(158,27,27,.55)}50%{box-shadow:0 0 0 7px rgba(158,27,27,0)}}
+
+.hero-title-wrap{position:relative;width:100%}
+.hero-title{position:relative;z-index:2;display:block;margin:0;font-family:var(--f-display);font-weight:800;text-transform:uppercase;letter-spacing:-.04em;line-height:.8;font-size:clamp(4rem,13vw,13rem);white-space:nowrap;color:var(--ink)}
+.title-inner,.t-line{letter-spacing:-.04em}
+.title-inner{display:inline-block}
+.t-line{display:inline-block}
+
+.signature{position:absolute;z-index:4;right:1.5%;top:40%;margin:0;font-family:var(--f-script);font-weight:400;color:var(--accent);font-size:clamp(3rem,9.5vw,10rem);line-height:.78;text-align:right;transform:rotate(-7deg);transform-origin:right center;pointer-events:none;white-space:nowrap;
+  translate:0 calc(var(--py,0) * -.07px);
+  text-shadow:0 0 .018em var(--paper),0 0 .04em var(--paper),0 0 .07em var(--paper),0 0 .11em var(--paper)}
+.signature span{display:block;padding:.12em .1em}
+.signature span:nth-child(1){margin-right:.75em}
+
+.scribble{position:absolute;left:-2%;width:104%;pointer-events:none;overflow:visible}
+.scribble path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.scribble-back{z-index:1;top:-18%;height:145%;transform:translate3d(calc(var(--py,0) * .06px),0,0)}
+.scribble-front{z-index:3;top:5%;height:150%;transform:translate3d(calc(var(--py,0) * -.05px),0,0)}
+
+.hero-grid{flex:1;display:grid;grid-template-columns:1fr minmax(250px,31vw) 1fr;column-gap:clamp(1rem,3vw,3rem);min-height:480px;margin-top:clamp(1.5rem,4vw,4.5rem)}
+.roles,.bio{align-self:end;padding-bottom:clamp(4rem,17vh,9.5rem);position:relative;z-index:2}
+.roles-label{display:flex;align-items:center;gap:.7rem;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--mute);margin:0 0 1rem}
+.roles-label::after{content:"";width:2.6rem;height:1px;background:var(--ink)}
+.roles ul{margin:0;padding:0;list-style:none}
+.roles li{font-size:12px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;line-height:2.1}
+.roles li:not(:last-child)::after{content:" /";color:var(--accent);margin-left:.15em}
+.bio{justify-self:end;width:100%;max-width:300px}
+.bio::before{content:"";display:block;height:1px;background:var(--ink);margin-bottom:1rem}
+.bio p{margin:0;font-size:12.5px;line-height:1.7;color:#2b2b29}
+.bio .bio-tag{margin-top:1rem;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--mute)}
+
+.portrait{position:relative;align-self:stretch;min-height:420px}
+.portrait-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:grayscale(100%) contrast(1.15);
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 10%,#000 88%,transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0,#000 10%,#000 88%,transparent 100%)}
+.pill{position:absolute;left:50%;bottom:clamp(1.8rem,9vh,4.5rem);transform:translateX(-50%);display:inline-flex;align-items:center;gap:.8rem;padding:1rem 1.7rem;border-radius:999px;
+  background:rgba(17,17,17,.28);border:1px solid rgba(255,255,255,.45);color:#fff;
+  -webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3);
+  font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;box-shadow:0 12px 34px rgba(0,0,0,.22);
+  transition:background .4s,color .4s,border-color .4s,gap .4s}
+.pill:hover{background:rgba(255,255,255,.92);color:var(--ink);border-color:#fff;gap:1.1rem}
+
+/* hero entrance */
+.js .hero [data-a]{opacity:0}
+.js.ready .hero [data-a]{animation:rise 1.3s var(--ease) var(--d,0s) both}
+.js.ready .hero .portrait[data-a]{animation-name:portraitIn;animation-duration:1.6s}
+@keyframes rise{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+@keyframes portraitIn{from{opacity:0;clip-path:inset(22% 0 0 0);transform:translateY(50px)}to{opacity:1;clip-path:inset(0);transform:none}}
+.js .signature span{clip-path:inset(-45% 100% -45% -25%)}
+.js.ready .signature span{animation:wipe 1.5s cubic-bezier(.6,.1,.3,1) var(--d,1s) forwards}
+.signature span:nth-child(1){--d:1.2s}.signature span:nth-child(2){--d:2.1s}
+@keyframes wipe{to{clip-path:inset(-45% -25% -45% -25%)}}
+.js .scribble path{stroke-dasharray:1 1;stroke-dashoffset:1}
+.js.ready .scribble path{animation:draw 2.6s var(--ease) var(--d,.4s) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.js:not(.ready) .hero-title-wrap{visibility:hidden}
+
+/* ---------- MARQUEE ---------- */
+.marquee{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);overflow:hidden;white-space:nowrap;padding:.85rem 0;background:var(--paper)}
+.marquee-track{display:inline-flex;animation:marq 38s linear infinite;will-change:transform}
+.marquee-group{display:flex;align-items:center;gap:2rem;padding-right:2rem}
+.marquee-group span{font-family:var(--f-display);font-weight:700;text-transform:uppercase;font-size:clamp(1rem,2vw,1.6rem);letter-spacing:-.02em}
+.marquee-group i{font-style:normal;color:var(--accent);font-size:1rem}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ---------- SECTIONS ---------- */
+.section{padding:clamp(4.5rem,10vw,10rem) var(--pad)}
+.sec-label{display:flex;align-items:center;gap:1rem;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:0 0 clamp(2rem,4vw,4rem)}
+.sec-label b{color:var(--accent);font-weight:600}
+.sec-label::after{content:"";height:1px;flex:1;background:var(--line)}
+.sec-label.light{color:rgba(242,241,237,.55)}
+.sec-label.light b{color:var(--accent-hi)}
+.sec-label.light::after{background:rgba(242,241,237,.2)}
+
+.js .reveal{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1.15s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* About */
+.statement{margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(1.9rem,4.9vw,4.8rem);line-height:1.04;letter-spacing:-.035em;max-width:22ch}
+.statement em{font-family:var(--f-script);font-style:normal;font-weight:400;color:var(--accent);font-size:1.55em;line-height:.5;letter-spacing:0;padding:0 .04em}
+.about-grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(1rem,2vw,2rem);row-gap:2.5rem;margin-top:clamp(2.5rem,5vw,5rem)}
+.about-note{grid-column:1 / span 4;font-size:13px;line-height:1.75;color:var(--mute);max-width:34ch}
+.about-note strong{color:var(--ink);font-weight:600}
+.disc{grid-column:6 / span 7;margin:0;padding:0;list-style:none;border-top:1px solid var(--ink)}
+.disc li{display:grid;grid-template-columns:3rem 1fr 1.4fr;gap:1rem;align-items:baseline;padding:1.25rem 0;border-bottom:1px solid var(--line)}
+.disc span{font-size:11px;letter-spacing:.15em;color:var(--accent);font-weight:600}
+.disc h3{margin:0;font-family:var(--f-display);font-weight:800;text-transform:uppercase;font-size:clamp(1.2rem,2vw,1.8rem);letter-spacing:-.03em}
+.disc p{margin:0;font-size:13px;line-height:1.65;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(3rem,7vw,7rem);border-top:1px solid var(--ink)}
+.stat{padding:1.4rem 1rem 0 0}
+.stat+.stat{padding-left:1.2rem;border-left:1px solid var(--line)}
+.stat b{display:block;font-family:var(--f-display);font-weight:800;font-size:clamp(3rem,7.5vw,7.5rem);line-height:.9;letter-spacing:-.05em}
+.stat b sup{font-family:var(--f-script);font-weight:400;color:var(--accent);font-size:.55em;letter-spacing:0;margin-left:.08em;vertical-align:top;line-height:1}
+.stat > span{display:block;margin-top:.8rem;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+
+/* Work */
+.work-head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:2rem}
+.mega{margin:0;font-family:var(--f-display);font-weight:800;text-transform:uppercase;letter-spacing:-.045em;line-height:.82;font-size:clamp(3.4rem,12vw,12.5rem)}
+.mega .script{display:inline-block;font-family:var(--f-script);font-weight:400;text-transform:none;letter-spacing:0;color:var(--accent);font-size:.34em;line-height:1;transform:rotate(-6deg) translateY(-.9em);margin-left:.25em;white-space:nowrap}
+.mega .l2{display:block;padding-left:clamp(1.5rem,12vw,13rem)}
+.work-intro{max-width:260px;font-size:12.5px;line-height:1.7;color:var(--mute);margin:0 0 .6rem}
+.work-intro strong{display:block;color:var(--ink);font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:600;margin-bottom:.6rem}
+
+.work-grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(1rem,2vw,2rem);row-gap:clamp(3.5rem,7vw,7rem);margin-top:clamp(2.5rem,5vw,5.5rem);align-items:start}
+.p1{grid-column:1 / span 7;grid-row:1;--ar:4/3}
+.p2{grid-column:9 / span 4;grid-row:1;--ar:4/5;margin-top:clamp(3rem,9vw,9rem)}
+.p3{grid-column:2 / span 4;grid-row:2;--ar:4/5}
+.p4{grid-column:7 / span 6;grid-row:2;--ar:4/3;margin-top:clamp(2rem,8vw,8rem)}
+.project{position:relative;cursor:pointer;outline-offset:8px}
+.p-media{position:relative;overflow:hidden;background:#d8d6cf;aspect-ratio:var(--ar,4/5)}
+.p-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transform:scale(1.001);transition:transform 1.5s var(--ease),filter .9s ease}
+.project:hover .p-media img,.project:focus-visible .p-media img{transform:scale(1.08);filter:grayscale(0) contrast(1.02)}
+.p-open{position:absolute;top:1rem;right:1rem;width:2.8rem;height:2.8rem;border-radius:50%;background:var(--paper);color:var(--ink);display:grid;place-items:center;font-size:1rem;transform:scale(.6) rotate(-45deg);opacity:0;transition:transform .6s var(--ease),opacity .4s}
+.project:hover .p-open,.project:focus-visible .p-open{transform:none;opacity:1}
+.p-meta{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-top:1.1rem}
+.p-num{font-family:var(--f-display);font-weight:800;font-size:clamp(4.2rem,9vw,9rem);line-height:.74;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px var(--ink);transition:color .6s var(--ease)}
+.project:hover .p-num,.project:focus-visible .p-num{color:var(--ink)}
+.p-info{text-align:right;padding-bottom:.2rem}
+.p-title{margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(1.15rem,1.8vw,1.7rem);letter-spacing:-.02em;line-height:1.1}
+.p-tags{margin:.45rem 0 0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+
+.cursor{position:fixed;top:0;left:0;z-index:80;pointer-events:none;width:0;height:0}
+.cursor-dot{position:absolute;width:98px;height:98px;margin:-49px 0 0 -49px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;transform:scale(0);transition:transform .5s var(--ease)}
+.cursor.on .cursor-dot{transform:scale(1)}
+body.modal-open .cursor{display:none}
+
+/* Press */
+.press-top{display:grid;grid-template-columns:1fr auto;align-items:end;gap:2rem;margin-bottom:clamp(2rem,5vw,4.5rem)}
+.press-top h2{margin:0;font-family:var(--f-display);font-weight:800;text-transform:uppercase;letter-spacing:-.045em;line-height:.85;font-size:clamp(2.6rem,8.5vw,8.5rem)}
+.press-top h2 em{font-family:var(--f-script);font-style:normal;font-weight:400;text-transform:none;letter-spacing:0;color:var(--accent);font-size:.8em;margin:0 .05em}
+.press-top p{margin:0 0 .5rem;max-width:250px;font-size:12.5px;line-height:1.7;color:var(--mute)}
+.press-list{margin:0;padding:0;list-style:none;border-bottom:1px solid var(--ink)}
+.press-head,.press-row{display:grid;grid-template-columns:6.5rem 1.25fr 1.7fr 9rem 2.5rem;grid-template-areas:"year outlet title kind arrow";gap:1rem;align-items:center}
+.press-head{padding:0 .5rem .9rem;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--ink)}
+.press-row{position:relative;isolation:isolate;overflow:hidden;padding:1.5rem .5rem;border-top:1px solid var(--line);cursor:default;transition:color .4s,padding .6s var(--ease)}
+.press-list li:first-child .press-row{border-top:0}
+.press-row::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);transform:scaleY(0);transform-origin:bottom;transition:transform .55s var(--ease)}
+.press-row:hover,.press-row:focus-visible{color:var(--paper);padding-left:1.4rem;padding-right:1.4rem}
+.press-row:hover::before,.press-row:focus-visible::before{transform:scaleY(1)}
+.pr-year{grid-area:year;font-size:12px;letter-spacing:.14em;color:var(--mute);transition:color .4s}
+.pr-outlet{grid-area:outlet;font-family:var(--f-display);font-weight:800;text-transform:uppercase;font-size:clamp(1.25rem,2.6vw,2.4rem);letter-spacing:-.035em;line-height:1}
+.pr-title{grid-area:title;font-size:13.5px;line-height:1.5}
+.pr-kind{grid-area:kind;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--mute);transition:color .4s}
+.pr-arrow{grid-area:arrow;justify-self:end;font-size:1.3rem;transition:transform .5s var(--ease),color .4s}
+.press-row:hover .pr-year,.press-row:hover .pr-kind,.press-row:focus-visible .pr-year,.press-row:focus-visible .pr-kind{color:rgba(242,241,237,.7)}
+.press-row:hover .pr-arrow,.press-row:focus-visible .pr-arrow{transform:rotate(45deg);color:var(--accent-hi)}
+
+/* ---------- FOOTER / CONTACT ---------- */
+.footer{position:relative;background:var(--ink);color:var(--paper);padding:clamp(4.5rem,9vw,9rem) var(--pad) 1.4rem;overflow:hidden}
+.cta-title{margin:0;font-family:var(--f-display);font-weight:800;text-transform:uppercase;letter-spacing:-.045em;line-height:.86;font-size:clamp(2.9rem,9.6vw,10rem)}
+.cta-title em{font-family:var(--f-script);font-style:normal;font-weight:400;text-transform:none;letter-spacing:0;color:var(--accent-hi);font-size:1.2em;line-height:.6;display:inline-block;transform:rotate(-4deg);padding-right:.05em}
+.contact-grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(2.5rem,6vw,7rem);margin-top:clamp(2.5rem,6vw,6rem)}
+.contact-info .lead{margin:0 0 1.6rem;font-size:14px;line-height:1.75;color:rgba(242,241,237,.7);max-width:36ch}
+.mail{display:inline-block;font-family:var(--f-display);font-weight:700;font-size:clamp(1.15rem,2.3vw,1.9rem);letter-spacing:-.03em;border-bottom:1px solid rgba(242,241,237,.5);padding-bottom:.25rem;transition:color .3s,border-color .3s;word-break:break-all}
+.mail:hover{color:var(--accent-hi);border-color:var(--accent-hi)}
+.info-list{margin:2.4rem 0 0;display:grid;grid-template-columns:1fr 1fr;gap:1.6rem 1.4rem}
+.info-list dt{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,241,237,.5);margin-bottom:.45rem}
+.info-list dd{margin:0;font-size:13px;line-height:1.65}
+.info-list a{transition:color .3s}.info-list a:hover{color:var(--accent-hi)}
+
+.form{display:block}
+.row2{display:grid;grid-template-columns:1fr 1fr;column-gap:2rem}
+.field{position:relative;padding-top:1.2rem;margin-bottom:1.7rem}
+.field input,.field textarea,.field select{display:block;width:100%;background:transparent;border:0;border-bottom:1px solid rgba(242,241,237,.35);border-radius:0;padding:.75rem 0 .7rem;color:var(--paper);font:500 1rem/1.4 var(--f-text);outline:none;transition:border-color .3s;-webkit-appearance:none;appearance:none;resize:none}
+.field textarea{min-height:5.2rem}
+.field label{position:absolute;left:0;top:2.15rem;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,241,237,.55);pointer-events:none;transition:top .35s var(--ease),font-size .35s var(--ease),color .3s}
+.field input:focus+label,.field input:not(:placeholder-shown)+label,
+.field textarea:focus+label,.field textarea:not(:placeholder-shown)+label,
+.field.select label{top:0;font-size:10px;color:var(--accent-hi)}
+.field input:focus,.field textarea:focus,.field select:focus{border-bottom-color:rgba(242,241,237,.8)}
+.field::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--accent-hi);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.field:focus-within::after{transform:scaleX(1)}
+.field.select::before{content:"";position:absolute;right:.2rem;bottom:1.15rem;width:7px;height:7px;border-right:1.5px solid var(--paper);border-bottom:1.5px solid var(--paper);transform:rotate(45deg);pointer-events:none}
+.field select option{color:#111;background:#f2f1ed}
+.field input:-webkit-autofill{-webkit-text-fill-color:var(--paper);transition:background-color 9999s ease-out}
+.err{position:absolute;left:0;bottom:-1.35rem;font-size:11px;letter-spacing:.04em;color:var(--accent-hi);opacity:0;transform:translateY(-4px);transition:opacity .3s,transform .3s}
+.field.invalid .err{opacity:1;transform:none}
+.field.invalid input,.field.invalid textarea{border-bottom-color:var(--accent-hi)}
+.form-foot{display:flex;align-items:center;gap:1.4rem 2rem;flex-wrap:wrap;margin-top:2.4rem}
+.btn{display:inline-flex;align-items:center;gap:.9rem;background:var(--paper);color:var(--ink);padding:1.15rem 1.9rem;border:0;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background .35s,color .35s,gap .35s}
+.btn:hover{background:var(--accent);color:#fff;gap:1.3rem}
+.btn[disabled]{opacity:.6;cursor:progress}
+.note{margin:0;font-size:11px;line-height:1.6;color:rgba(242,241,237,.45);max-width:30ch}
+
+.wordmark{margin-top:clamp(3.5rem,8vw,8rem);width:100%;overflow:hidden;line-height:.8}
+.wm-inner{display:inline-block;font-family:var(--f-display);font-weight:800;text-transform:uppercase;letter-spacing:-.04em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(242,241,237,.38);font-size:12vw;padding-bottom:.04em}
+.legal{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid rgba(242,241,237,.18);font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:rgba(242,241,237,.65)}
+.legal a:hover{color:var(--accent-hi)}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:1.4rem;z-index:120;display:flex;align-items:center;gap:1rem;max-width:min(92vw,470px);padding:1rem 1.2rem;background:var(--paper);color:var(--ink);border:1px solid var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.4);transform:translate(-50%,160%);transition:transform .7s var(--ease),visibility 0s .7s;visibility:hidden}
+.toast.show{transform:translate(-50%,0);visibility:visible;transition:transform .7s var(--ease),visibility 0s 0s}
+.toast-ic{flex:none;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:1rem}
+.toast p{margin:0;font-size:13px;line-height:1.5}
+.toast strong{display:block;font-family:var(--f-display);font-size:14px;letter-spacing:-.01em}
+.toast button{flex:none;background:none;border:0;cursor:pointer;font-size:1rem;color:var(--mute);padding:.3rem}
+
+/* ---------- MODAL ---------- */
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:clamp(.5rem,3vw,2.5rem);visibility:hidden;pointer-events:none;transition:visibility 0s .7s}
+.modal.open{visibility:visible;pointer-events:auto;transition-delay:0s}
+.modal-backdrop{position:absolute;inset:0;background:rgba(17,17,17,.66);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);opacity:0;transition:opacity .6s}
+.modal.open .modal-backdrop{opacity:1}
+.modal-panel{position:relative;width:min(1140px,100%);height:min(88svh,780px);display:grid;grid-template-columns:5fr 6fr;background:var(--paper);box-shadow:0 40px 100px rgba(0,0,0,.5);transform:translateY(50px) scale(.98);opacity:0;transition:transform .8s var(--ease),opacity .5s}
+.modal.open .modal-panel{transform:none;opacity:1}
+.modal-media{position:relative;background:#d8d6cf;overflow:hidden;min-height:0}
+.modal-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s}
+.modal-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(17,17,17,.55),transparent 45%)}
+.m-num{position:absolute;left:1.2rem;bottom:.6rem;z-index:2;font-family:var(--f-display);font-weight:800;font-size:clamp(5rem,12vw,10rem);line-height:.85;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px #fff}
+.modal-body{position:relative;overflow-y:auto;overscroll-behavior:contain;padding:clamp(1.5rem,3.2vw,3.2rem);padding-top:clamp(4rem,5vw,4.6rem)}
+.mb-inner{transition:opacity .25s,transform .25s}
+.mb-inner.swap{opacity:0;transform:translateY(12px)}
+.modal-close{position:absolute;top:1rem;right:1rem;z-index:6;display:inline-flex;align-items:center;gap:.6rem;background:var(--ink);color:#fff;border:0;padding:.7rem 1rem;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;cursor:pointer;transition:background .3s}
+.modal-close:hover{background:var(--accent)}
+.m-kicker{margin:0 0 1rem;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.m-kicker b{color:var(--accent);font-weight:600}
+.m-title{margin:0;font-family:var(--f-display);font-weight:800;text-transform:uppercase;letter-spacing:-.045em;line-height:.88;font-size:clamp(2.2rem,4.6vw,4.4rem)}
+.m-tag{margin:.9rem 0 0;font-family:var(--f-script);color:var(--accent);font-size:clamp(2rem,3.4vw,3rem);line-height:.9}
+.m-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.8rem 0 0;padding:1.1rem 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.m-facts dt{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:.35rem}
+.m-facts dd{margin:0;font-size:13px;font-weight:600;line-height:1.35}
+.m-h{margin:1.8rem 0 .8rem;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;display:flex;align-items:center;gap:.8rem}
+.m-h::after{content:"";height:1px;flex:1;background:var(--line)}
+.m-story p{margin:0 0 .9rem;font-size:14px;line-height:1.75;color:#2b2b29}
+.m-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.m-chips li{border:1px solid var(--ink);padding:.45rem .8rem;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;transition:background .3s,color .3s}
+.m-chips li:hover{background:var(--ink);color:var(--paper)}
+.m-foot{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.6rem;margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.m-foot button{background:none;border:0;padding:.3rem 0;cursor:pointer;font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:600;color:var(--ink);border-bottom:1px solid transparent;transition:border-color .3s,color .3s}
+.m-foot button:hover{border-color:var(--ink)}
+.m-cta{margin-left:auto;background:var(--accent);color:#fff;padding:.9rem 1.3rem;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;transition:background .3s}
+.m-cta:hover{background:var(--ink)}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1024px){
+  .about-note{grid-column:1 / span 12;max-width:52ch}
+  .disc{grid-column:1 / span 12}
+  .p1{grid-column:1 / span 8}.p2{grid-column:9 / span 4}
+  .p3{grid-column:1 / span 5}.p4{grid-column:6 / span 7}
+  .contact-grid{grid-template-columns:1fr}
+  .press-head,.press-row{grid-template-columns:5rem 1.1fr 1.5fr 7.5rem 2rem}
+}
+@media (max-width:860px){
+  .burger{display:inline-flex}
+  .menu{position:fixed;inset:0;z-index:1;flex-direction:column;justify-content:center;align-items:flex-start;gap:.4rem;padding:6rem var(--pad) 3rem;background:var(--paper);clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .7s var(--ease),visibility 0s .7s}
+  .menu.open{clip-path:inset(0);visibility:visible;transition:clip-path .7s var(--ease),visibility 0s 0s}
+  .menu a{font-weight:800;font-size:clamp(2rem,10vw,3.2rem);letter-spacing:-.035em;padding:.3rem .9rem;line-height:1.15}
+  .menu a{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .7s var(--ease),background .3s,color .3s}
+  .menu.open a{opacity:1;transform:none}
+  .menu.open a:nth-child(1){transition-delay:.15s,.15s,0s,0s}.menu.open a:nth-child(2){transition-delay:.22s,.22s,0s,0s}.menu.open a:nth-child(3){transition-delay:.29s,.29s,0s,0s}.menu.open a:nth-child(4){transition-delay:.36s,.36s,0s,0s}.menu.open a:nth-child(5){transition-delay:.43s,.43s,0s,0s}
+  .hm-center{display:none}
+  .work-head{grid-template-columns:1fr}
+  .work-intro{max-width:34ch}
+  .press-top{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .title-inner{display:block}
+  .t-line{display:block;width:max-content}
+}
+@media (max-width:760px){
+  .hero-grid{display:flex;flex-direction:column;gap:1.6rem;margin-top:3.6rem;min-height:0}
+  .roles,.bio{padding-bottom:0;max-width:none;justify-self:stretch}
+  .roles ul{display:flex;flex-wrap:wrap;column-gap:.55rem}
+  .roles li{line-height:1.9;font-size:11.5px}
+  .roles li:not(:last-child)::after{margin-left:.5rem}
+  .bio{max-width:34rem}
+  .portrait{order:3;height:min(122vw,74svh);min-height:380px;margin:.6rem calc(var(--pad) * -1) 0}
+  .pill{bottom:1.8rem;padding:.95rem 1.4rem}
+  .signature{font-size:clamp(3.2rem,16vw,6rem);right:2%;top:44%}
+  .signature span:nth-child(1){margin-right:.5em}
+  .scribble-back{top:-6%;height:112%}
+  .scribble-front{top:8%;height:112%}
+
+  .disc li{grid-template-columns:2.2rem 1fr;row-gap:.5rem}
+  .disc p{grid-column:2}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat{padding:1.2rem .6rem 1.4rem 0}
+  .stat+.stat{padding-left:0;border-left:0}
+  .stat:nth-child(even){padding-left:1.1rem;border-left:1px solid var(--line)}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+
+  .work-grid{display:flex;flex-direction:column;gap:3.4rem}
+  .p1,.p4{width:100%;margin-top:0}
+  .p2,.p3{width:84%;margin-top:0}
+  .p2{margin-left:auto}
+  .p-media img{filter:none}
+
+  .press-head{display:none}
+  .press-row{grid-template-columns:3rem 1fr 1.6rem;grid-template-areas:"year outlet arrow" ". title ." ". kind .";row-gap:.45rem;padding:1.3rem .25rem}
+  .press-row:hover,.press-row:focus-visible{padding-left:.9rem;padding-right:.9rem}
+  .pr-year{align-self:start;padding-top:.35rem}
+  .pr-arrow{align-self:start}
+
+  .row2{grid-template-columns:1fr}
+  .info-list{grid-template-columns:1fr 1fr}
+  .legal{font-size:10px;letter-spacing:.14em}
+
+  /* modal as bottom sheet */
+  .modal{padding:0;align-items:end}
+  .modal-panel{display:block;width:100%;height:94svh;overflow-y:auto;overscroll-behavior:contain}
+  .modal-media{height:38svh;min-height:240px}
+  .modal-body{overflow:visible;padding-top:1.6rem}
+  .modal-close{position:fixed;top:calc(6svh + .8rem);right:.8rem}
+  .m-facts{grid-template-columns:1fr 1fr}
+  .m-cta{margin-left:0;width:100%;text-align:center}
+}
+@media (hover:none){
+  .p-media img{filter:none}
+  .p-open{opacity:1;transform:none;width:2.4rem;height:2.4rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .marquee-track{animation:none}
+}
+</style>
+</head>
+
+<body>
+<a href="#work" class="skip">Перейти к проектам</a>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <a href="#home" class="logo" aria-label="Marc Vogel — на главную">Marc Vogel<i>.</i></a>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu">
+    <span class="burger-label">Меню</span>
+    <span class="burger-icon" aria-hidden="true"><i></i><i></i></span>
+  </button>
+  <nav class="menu" id="menu" aria-label="Основная навигация">
+    <a href="#home" class="active" aria-current="location">Главная</a>
+    <a href="#about">Обо мне</a>
+    <a href="#work">Проекты</a>
+    <a href="#press">Пресса</a>
+    <a href="#contact">Контакты</a>
+  </nav>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-meta" data-a style="--d:.05s">
+    <span>Portfolio — 2026</span>
+    <span class="hm-center">Искусство создавать форму</span>
+    <span class="hm-live"><i></i> Open for commissions</span>
+  </div>
+
+  <div class="hero-title-wrap">
+    <!-- decorative scribble (behind letters) -->
+    <svg class="scribble scribble-back" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path pathLength="1" d="M20 262 C 250 30, 520 345, 790 168 S 1190 18, 1424 196" stroke="#9e1b1b" stroke-width="24" opacity=".92" style="--d:.5s"/>
+      <path pathLength="1" d="M50 300 C 320 120, 610 362, 870 224 S 1250 96, 1410 258" stroke="#9e1b1b" stroke-width="4" opacity=".75" style="--d:.9s"/>
+    </svg>
+
+    <h1 class="hero-title" data-a style="--d:.15s" aria-label="Marc Vogel">
+      <span class="title-inner" aria-hidden="true"><span class="t-line">Marc</span> <span class="t-line">Vogel</span></span>
+    </h1>
+
+    <!-- decorative scribble (in front) -->
+    <svg class="scribble scribble-front" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path pathLength="1" d="M760 118 C 930 28, 1090 318, 1175 152 C 1245 14, 1118 54, 1160 196 C 1195 292, 1330 262, 1425 322" stroke="#111111" stroke-width="3" style="--d:1.4s"/>
+      <path pathLength="1" d="M980 338 C 1090 300, 1250 346, 1410 292" stroke="#9e1b1b" stroke-width="3" style="--d:2.3s"/>
+    </svg>
+
+    <p class="signature" aria-label="The art of shaping space — Искусство создавать форму"><span aria-hidden="true">The art of</span><span aria-hidden="true">shaping space</span></p>
+  </div>
+
+  <div class="hero-grid">
+    <div class="roles" data-a style="--d:.5s">
+      <p class="roles-label">Roles</p>
+      <ul>
+        <li>Architectural Designer</li>
+        <li>Creative Director</li>
+        <li>Sculptor</li>
+      </ul>
+    </div>
+
+    <div class="portrait" data-a style="--d:.35s">
+      <img class="portrait-img" src="https://images.pexels.com/photos/7828880/pexels-photo-7828880.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1400&w=1000" alt="Портрет Marc Vogel — архитектор и креативный директор" fetchpriority="high">
+      <a href="#work" class="pill">Смотреть проекты <span aria-hidden="true">↗</span></a>
+    </div>
+
+    <div class="bio" data-a style="--d:.65s">
+      <p>Архитектор и креативный директор. Создаю пространства и объекты, где тишина материала важнее декора. Работаю между Цюрихом и Москвой.</p>
+      <p class="bio-tag">Est. 2013 — Zürich</p>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <div class="marquee-group"><span>Architecture</span><i>✦</i><span>Objects</span><i>✦</i><span>Art Direction</span><i>✦</i><span>Sculpture</span><i>✦</i><span>Interiors</span><i>✦</i><span>Spatial Design</span><i>✦</i></div>
+    <div class="marquee-group"><span>Architecture</span><i>✦</i><span>Objects</span><i>✦</i><span>Art Direction</span><i>✦</i><span>Sculpture</span><i>✦</i><span>Interiors</span><i>✦</i><span>Spatial Design</span><i>✦</i></div>
+  </div>
+</div>
+
+<!-- ABOUT / PHILOSOPHY -->
+<section class="section" id="about">
+  <p class="sec-label reveal"><b>(01)</b> Философия — Обо мне</p>
+  <h2 class="statement reveal">Space is not what’s left when the walls are built. It is the <em>first material.</em></h2>
+
+  <div class="about-grid">
+    <p class="about-note reveal"><strong>Пространство — это не то, что остаётся, когда построены стены. Это первый материал.</strong><br><br>Я работаю на стыке архитектуры, предметного дизайна и скульптуры: начинаю с тишины, света и пропорций — и только потом добавляю форму.</p>
+    <ul class="disc">
+      <li class="reveal" style="--d:.05s"><span>01</span><h3>Architecture</h3><p>Частные дома, галереи и общественные пространства — от первого эскиза до последнего винта.</p></li>
+      <li class="reveal" style="--d:.12s"><span>02</span><h3>Objects</h3><p>Мебель, свет и скульптура малыми тиражами. Предметы, которые красиво стареют.</p></li>
+      <li class="reveal" style="--d:.19s"><span>03</span><h3>Direction</h3><p>Креативное руководство выставками, брендами и изданиями: образ, тон, ритм.</p></li>
+    </ul>
+  </div>
+
+  <div class="stats reveal" id="stats">
+    <div class="stat"><b><span data-count="12">0</span><sup>+</sup></b><span>Лет практики</span></div>
+    <div class="stat"><b><span data-count="48">0</span></b><span>Реализованных проектов</span></div>
+    <div class="stat"><b><span data-count="17">0</span></b><span>Наград и номинаций</span></div>
+    <div class="stat"><b><span data-count="2">0</span></b><span>Студии: Цюрих · Москва</span></div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="section" id="work" style="padding-top:clamp(2rem,5vw,5rem)">
+  <p class="sec-label reveal"><b>(02)</b> Избранные проекты</p>
+
+  <div class="work-head">
+    <h2 class="mega reveal">Selected<span class="l2">Work <span class="script">four stories</span></span></h2>
+    <p class="work-intro reveal" style="--d:.15s"><strong>Избранные проекты</strong>Четыре работы о материале и тишине. Нажмите на проект, чтобы открыть историю создания.</p>
+  </div>
+
+  <div class="work-grid">
+    <article class="project p1 reveal" data-index="0" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Открыть проект 01 — Villa Lumen">
+      <div class="p-media"><img src="https://images.pexels.com/photos/7031577/pexels-photo-7031577.jpeg?auto=compress&cs=tinysrgb&w=1500" alt="Интерьер виллы Villa Lumen с панорамным окном на озеро" loading="lazy"><span class="p-open" aria-hidden="true">↗</span></div>
+      <div class="p-meta"><span class="p-num" aria-hidden="true">01</span><div class="p-info"><h3 class="p-title">Villa Lumen</h3><p class="p-tags">Интерьер вилла · 2024</p></div></div>
+    </article>
+
+    <article class="project p2 reveal" data-index="1" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Открыть проект 02 — Silent Speech" style="--d:.1s">
+      <div class="p-media"><img src="https://images.pexels.com/photos/12234386/pexels-photo-12234386.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Арт-объект Silent Speech — чёрная скульптура с золотыми губами" loading="lazy"><span class="p-open" aria-hidden="true">↗</span></div>
+      <div class="p-meta"><span class="p-num" aria-hidden="true">02</span><div class="p-info"><h3 class="p-title">Silent Speech</h3><p class="p-tags">Арт-объект · 2023</p></div></div>
+    </article>
+
+    <article class="project p3 reveal" data-index="2" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Открыть проект 03 — Galerie Null" style="--d:.05s">
+      <div class="p-media"><img src="https://images.pexels.com/photos/9221307/pexels-photo-9221307.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Интерьер галереи Galerie Null с картинами на белых стенах" loading="lazy"><span class="p-open" aria-hidden="true">↗</span></div>
+      <div class="p-meta"><span class="p-num" aria-hidden="true">03</span><div class="p-info"><h3 class="p-title">Galerie Null</h3><p class="p-tags">Галерея · 2022</p></div></div>
+    </article>
+
+    <article class="project p4 reveal" data-index="3" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Открыть проект 04 — Ritual Chair" style="--d:.1s">
+      <div class="p-media"><img src="https://images.pexels.com/photos/2766975/pexels-photo-2766975.jpeg?auto=compress&cs=tinysrgb&w=1500" alt="Дизайнерские кресла коллекции Ritual" loading="lazy"><span class="p-open" aria-hidden="true">↗</span></div>
+      <div class="p-meta"><span class="p-num" aria-hidden="true">04</span><div class="p-info"><h3 class="p-title">Ritual Chair</h3><p class="p-tags">Мебель · 2025</p></div></div>
+    </article>
+  </div>
+</section>
+
+<!-- PRESS -->
+<section class="section" id="press" style="padding-top:clamp(2rem,5vw,5rem)">
+  <p class="sec-label reveal"><b>(03)</b> Философия и Пресса</p>
+
+  <div class="press-top">
+    <h2 class="reveal">Press <em>&amp;</em> Exhibitions</h2>
+    <p class="reveal" style="--d:.15s">Публикации, награды и выставки. Наведите на строку, чтобы увидеть подробности.</p>
+  </div>
+
+  <div class="press-head reveal" aria-hidden="true"><span style="grid-area:year">Год</span><span style="grid-area:outlet">Издание / Событие</span><span style="grid-area:title">Материал</span><span style="grid-area:kind">Формат</span><span style="grid-area:arrow"></span></div>
+  <ul class="press-list">
+    <li class="reveal"><div class="press-row" tabindex="0"><span class="pr-year">2025</span><span class="pr-outlet">Architectural Digest</span><span class="pr-title">«Villa Lumen» — тишина как материал. Обложка и большой репортаж.</span><span class="pr-kind">Cover story</span><span class="pr-arrow" aria-hidden="true">↗</span></div></li>
+    <li class="reveal"><div class="press-row" tabindex="0"><span class="pr-year">2024</span><span class="pr-outlet">Wallpaper*</span><span class="pr-title">Design Awards — лучший частный дом года.</span><span class="pr-kind">Award</span><span class="pr-arrow" aria-hidden="true">↗</span></div></li>
+    <li class="reveal"><div class="press-row" tabindex="0"><span class="pr-year">2024</span><span class="pr-outlet">Milan Design Week</span><span class="pr-title">Silent Speech — инсталляция в палаццо XVI века, Salone del Mobile.</span><span class="pr-kind">Exhibition</span><span class="pr-arrow" aria-hidden="true">↗</span></div></li>
+    <li class="reveal"><div class="press-row" tabindex="0"><span class="pr-year">2023</span><span class="pr-outlet">Elle Decor</span><span class="pr-title">«100 имён, которые изменят интерьер» — раздел «Архитекторы».</span><span class="pr-kind">Feature</span><span class="pr-arrow" aria-hidden="true">↗</span></div></li>
+    <li class="reveal"><div class="press-row" tabindex="0"><span class="pr-year">2022</span><span class="pr-outlet">Kunsthaus Zürich</span><span class="pr-title">Лекция «Пространство как материал» и открытие Galerie Null.</span><span class="pr-kind">Talk</span><span class="pr-arrow" aria-hidden="true">↗</span></div></li>
+  </ul>
+</section>
+</main>
+
+<!-- FOOTER / CONTACT -->
+<footer class="footer" id="contact">
+  <p class="sec-label light reveal"><b>(04)</b> Контакты</p>
+  <h2 class="cta-title reveal">Let’s shape<br>something <em>together</em></h2>
+
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <p class="lead">Расскажите о проекте — дом, галерея, предмет или выставка. Отвечу лично в течение двух рабочих дней.</p>
+      <a class="mail" href="mailto:hello@marcvogel.studio">hello@marcvogel.studio</a>
+      <dl class="info-list">
+        <div><dt>Телефон</dt><dd><a href="tel:+41445550126">+41 44 555 01 26</a></dd></div>
+        <div><dt>Соцсети</dt><dd><a href="#contact">Instagram</a> · <a href="#contact">Behance</a></dd></div>
+        <div><dt>Zürich</dt><dd>Löwenstrasse 12<br>8001 Zürich</dd></div>
+        <div><dt>Moscow</dt><dd>Хитровский пер., 4<br>109004 Москва</dd></div>
+      </dl>
+    </div>
+
+    <form class="form reveal" id="contactForm" novalidate style="--d:.1s">
+      <div class="row2">
+        <div class="field">
+          <input id="f-name" name="name" type="text" placeholder=" " autocomplete="name" required>
+          <label for="f-name">Ваше имя</label>
+          <span class="err" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <input id="f-email" name="email" type="email" placeholder=" " autocomplete="email" required>
+          <label for="f-email">Email</label>
+          <span class="err" aria-live="polite"></span>
+        </div>
+      </div>
+      <div class="field select">
+        <select id="f-type" name="type">
+          <option value="Интерьер и архитектура">Интерьер и архитектура</option>
+          <option value="Предмет и мебель">Предмет и мебель</option>
+          <option value="Арт-объект">Арт-объект</option>
+          <option value="Креативное направление">Креативное направление</option>
+          <option value="Другое">Другое</option>
+        </select>
+        <label for="f-type">Тип проекта</label>
+      </div>
+      <div class="field">
+        <textarea id="f-msg" name="message" rows="3" placeholder=" " required></textarea>
+        <label for="f-msg">Расскажите о проекте</label>
+        <span class="err" aria-live="polite"></span>
+      </div>
+      <div class="form-foot">
+        <button class="btn" type="submit"><span class="btn-t">Отправить</span><span aria-hidden="true">↗</span></button>
+        <p class="note">Нажимая «Отправить», вы соглашаетесь на обработку персональных данных.</p>
+      </div>
+    </form>
+  </div>
+
+  <div class="wordmark" aria-hidden="true"><span class="wm-inner">Marc Vogel</span></div>
+
+  <div class="legal">
+    <span>© 2026</span>
+    <a href="#home">Наверх ↑</a>
+    <span>Zurich / Moscow</span>
+  </div>
+</footer>
+
+<!-- VIEW cursor -->
+<div class="cursor" id="cursor" aria-hidden="true"><div class="cursor-dot">Открыть</div></div>
+
+<!-- MODAL -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <article class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <button class="modal-close" id="mClose" type="button" data-close><span>Закрыть</span><b aria-hidden="true">✕</b></button>
+    <div class="modal-media"><img id="m-img" src="" alt=""><span class="m-num" id="m-num" aria-hidden="true">01</span></div>
+    <div class="modal-body" id="m-body">
+      <div class="mb-inner" id="m-inner">
+        <p class="m-kicker" id="m-kicker"></p>
+        <h3 class="m-title" id="m-title"></h3>
+        <p class="m-tag" id="m-tag"></p>
+        <dl class="m-facts" id="m-facts"></dl>
+        <h4 class="m-h">История создания</h4>
+        <div class="m-story" id="m-story"></div>
+        <h4 class="m-h">Материалы</h4>
+        <ul class="m-chips" id="m-mats"></ul>
+        <div class="m-foot">
+          <button type="button" id="mPrev">← Предыдущий</button>
+          <button type="button" id="mNext">Следующий →</button>
+          <a href="#contact" class="m-cta" id="mCta">Обсудить проект ↗</a>
+        </div>
+      </div>
+    </div>
+  </article>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span class="toast-ic" aria-hidden="true">✓</span>
+  <p><strong id="toast-t">Сообщение отправлено</strong><span id="toast-m">Спасибо! Отвечу в течение двух рабочих дней.</span></p>
+  <button type="button" id="toast-x" aria-label="Закрыть уведомление">✕</button>
+</div>
+
+<script>
+(() => {
+  const $  = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ================= FIT GIANT TYPOGRAPHY ================= */
+  const heroTitle = $('.hero-title');
+  const heroInner = $('.title-inner');
+  const heroLines = $$('.t-line');
+  const wm = $('.wm-inner');
+  let lastW = 0, lastWm = 0;
+
+  function fitText(el, W){
+    el.style.fontSize = '100px';
+    const w = el.getBoundingClientRect().width;
+    if (w > 0) el.style.fontSize = (100 * W / w).toFixed(2) + 'px';
+  }
+  function fitAll(force){
+    const W = heroTitle.clientWidth;
+    const mobile = matchMedia('(max-width: 640px)').matches;
+    if (force || W !== lastW){
+      lastW = W;
+      if (mobile){
+        heroInner.style.fontSize = '';
+        heroLines.forEach(l => fitText(l, W));
+      } else {
+        heroLines.forEach(l => l.style.fontSize = '');
+        fitText(heroInner, W);
+      }
+    }
+    if (wm){
+      const WW = wm.parentElement.clientWidth;
+      if (force || WW !== lastWm){ lastWm = WW; fitText(wm, WW); }
+    }
+  }
+  fitAll(true);
+  const fontsPromise = (document.fonts && document.fonts.load)
+    ? Promise.race([
+        Promise.all([
+          document.fonts.load('800 100px Syne'),
+          document.fonts.load('400 40px "Mrs Saint Delafield"'),
+          document.fonts.load('400 14px Inter')
+        ]),
+        new Promise(r => setTimeout(r, 2500))
+      ])
+    : Promise.resolve();
+  fontsPromise.then(() => { fitAll(true); root.classList.add('ready'); });
+  setTimeout(() => root.classList.add('ready'), 3000);
+  addEventListener('load', () => fitAll(true));
+  addEventListener('resize', () => fitAll());
+
+  /* ================= NAV ================= */
+  const nav = $('#nav'), burger = $('#burger'), menu = $('#menu');
+  const links = $$('.menu a');
+  function setMenu(open){
+    menu.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+    $('.burger-label', burger).textContent = open ? 'Закрыть' : 'Меню';
+    root.classList.toggle('lock', open);
+  }
+  burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  links.forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('resize', () => { if (innerWidth > 860) setMenu(false); });
+
+  const sections = links.map(a => $(a.getAttribute('href')));
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(l => {
+        const on = l.getAttribute('href') === '#' + e.target.id;
+        l.classList.toggle('active', on);
+        on ? l.setAttribute('aria-current', 'location') : l.removeAttribute('aria-current');
+      });
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach(s => s && spy.observe(s));
+
+  /* scroll: nav bg + parallax */
+  const hero = $('.hero');
+  let ticking = false;
+  function onScroll(){
+    nav.classList.toggle('scrolled', scrollY > 40);
+    if (!ticking){
+      ticking = true;
+      requestAnimationFrame(() => {
+        if (!reduce) hero.style.setProperty('--py', Math.min(scrollY, 900));
+        ticking = false;
+      });
+    }
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ================= REVEAL + COUNTERS ================= */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .12, rootMargin: '0px 0px -5% 0px' });
+  $$('.reveal').forEach(el => io.observe(el));
+
+  function countUp(el){
+    const end = +el.dataset.count;
+    if (reduce){ el.textContent = end; return; }
+    const t0 = performance.now(), dur = 1700;
+    (function step(t){
+      const p = Math.min((t - t0) / dur, 1);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  const statsIO = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting){ $$('[data-count]', e.target).forEach(countUp); statsIO.unobserve(e.target); }
+  }), { threshold: .35 });
+  statsIO.observe($('#stats'));
+
+  /* ================= PROJECTS DATA ================= */
+  const projects = [
+    {
+      num: '01', title: 'Villa Lumen', cat: 'Интерьер · Архитектура',
+      tagline: 'The house that listens',
+      img: 'https://images.pexels.com/photos/7031577/pexels-photo-7031577.jpeg?auto=compress&cs=tinysrgb&w=1400',
+      alt: 'Интерьер виллы Villa Lumen',
+      facts: [['Год', '2024'], ['Локация', 'Озеро Цюрих, Швейцария'], ['Площадь', '640 м²']],
+      story: [
+        'Заказчики попросили дом, в котором можно молчать вдвоём. Мы начали не с плана, а с маршрута света: от утреннего окна на кухне до закатной террасы над водой. Стены из известковой штукатурки наносятся вручную в три слоя — поэтому свет на них никогда не бывает плоским.',
+        'Мебель и светильники созданы специально для дома: тёмный дуб, травертин и латунь, которая со временем темнеет и хранит следы прикосновений. Проект завершён в 2024 году и опубликован в Architectural Digest.'
+      ],
+      mats: ['Травертин', 'Дуб тёмного копчения', 'Патинированная латунь', 'Известковая штукатурка']
+    },
+    {
+      num: '02', title: 'Silent Speech', cat: 'Арт-объект · Скульптура',
+      tagline: 'What the face does not say',
+      img: 'https://images.pexels.com/photos/12234386/pexels-photo-12234386.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      alt: 'Арт-объект Silent Speech',
+      facts: [['Год', '2023'], ['Показ', 'Милан, Milan Design Week'], ['Высота', '1,8 м']],
+      story: [
+        'Объект родился из наблюдения: самое выразительное в лице — то, что оно не произносит. Мы отлили форму из чернёного бетона, а единственный жест — губы — покрыли золотом 24 карата вручную, мазок за мазком.',
+        'На Milan Design Week 2024 скульптуру поставили лицом к стене старого палаццо — зритель вынужден обойти её и найти взгляд сам. Так тишина стала частью экспозиции.'
+      ],
+      mats: ['Чернёный бетон', 'Золото 24K', 'Полированный мрамор']
+    },
+    {
+      num: '03', title: 'Galerie Null', cat: 'Галерея · Общественное пространство',
+      tagline: 'A blank page for art',
+      img: 'https://images.pexels.com/photos/9221307/pexels-photo-9221307.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      alt: 'Интерьер галереи Galerie Null',
+      facts: [['Год', '2022'], ['Локация', 'Цюрих, Швейцария'], ['Площадь', '420 м²']],
+      story: [
+        'Бывший склад типографии превратился в галерею без единого лишнего элемента. Белые поверхности из микроцемента, скрытая подсветка по периметру и пол из полированного бетона создают ощущение «чистой страницы» для искусства.',
+        'Главная задача — гибкость: стены на направляющих перестраивают зал под любую выставку за один день. Открытие совпало с первой персональной экспозицией автора в Kunsthaus Zürich.'
+      ],
+      mats: ['Микроцемент', 'Закалённое стекло', 'Полированный бетон', 'Анодированный алюминий']
+    },
+    {
+      num: '04', title: 'Ritual Chair', cat: 'Мебель · Коллекция Ritual',
+      tagline: 'Slow mornings, shaped',
+      img: 'https://images.pexels.com/photos/2766975/pexels-photo-2766975.jpeg?auto=compress&cs=tinysrgb&w=1400',
+      alt: 'Кресла коллекции Ritual',
+      facts: [['Год', '2025'], ['Мастерская', 'Цюрих, Швейцария'], ['Тираж', '24 экземпляра']],
+      story: [
+        'Кресло Arc — часть коллекции Ritual: пять предметов для медленных утренних привычек. Каркас гнётся из цельного бруса дуба по паровой технологии, чтобы линия не имела ни одного стыка.',
+        'Сиденье затянуто льняным шнуром, латунные детали отливаются вручную. Каждый экземпляр нумеруется и подписывается в мастерской — и стареет вместе с владельцем.'
+      ],
+      mats: ['Массив дуба', 'Льняной шнур', 'Литая латунь', 'Натуральное масло']
+    }
+  ];
+
+  /* ================= MODAL ================= */
+  const modal = $('#modal'), mClose = $('#mClose');
+  const mImg = $('#m-img'), mInner = $('#m-inner');
+  let current = 0, lastFocus = null, swapTimer = null;
+
+  function fill(i){
+    const p = projects[i];
+    $('#m-num').textContent = p.num;
+    $('#m-kicker').innerHTML = '<b>' + p.num + '</b> — ' + p.cat;
+    $('#m-title').textContent = p.title;
+    $('#m-tag').textContent = p.tagline;
+    $('#m-facts').innerHTML = p.facts.map(f => '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>').join('');
+    $('#m-story').innerHTML = p.story.map(s => '<p>' + s + '</p>').join('');
+    $('#m-mats').innerHTML = p.mats.map(m => '<li>' + m + '</li>').join('');
+    mImg.alt = p.alt;
+    mImg.style.opacity = 0;
+    mImg.onload = () => { mImg.style.opacity = 1; };
+    mImg.src = p.img;
+    if (mImg.complete) mImg.style.opacity = 1;
+    $('#m-body').scrollTop = 0;
+    if (innerWidth <= 760) $('.modal-panel').scrollTop = 0;
+  }
+  function openModal(i){
+    current = i;
+    lastFocus = document.activeElement;
+    fill(i);
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    root.classList.add('lock');
+    document.body.classList.add('modal-open');
+    setTimeout(() => mClose.focus({ preventScroll: true }), 80);
+  }
+  function closeModal(){
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+    if (!menu.classList.contains('open')) root.classList.remove('lock');
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+  }
+  function go(dir){
+    current = (current + dir + projects.length) % projects.length;
+    mInner.classList.add('swap');
+    clearTimeout(swapTimer);
+    swapTimer = setTimeout(() => { fill(current); mInner.classList.remove('swap'); }, 230);
+  }
+
+  $$('.project').forEach(card => {
+    const open = () => openModal(+card.dataset.index);
+    card.addEventListener('click', open);
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(); }
+    });
+  });
+  $$('[data-close]', modal).forEach(el => el.addEventListener('click', closeModal));
+  $('#mPrev').addEventListener('click', () => go(-1));
+  $('#mNext').addEventListener('click', () => go(1));
+  $('#mCta').addEventListener('click', closeModal);
+
+  addEventListener('keydown', e => {
+    if (!modal.classList.contains('open')){
+      if (e.key === 'Escape' && menu.classList.contains('open')) setMenu(false);
+      return;
+    }
+    if (e.key === 'Escape') closeModal();
+    else if (e.key === 'ArrowRight') go(1);
+    else if (e.key === 'ArrowLeft') go(-1);
+    else if (e.key === 'Tab'){
+      const f = $$('button, a[href]', modal).filter(el => el.offsetParent !== null || el === mClose);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* ================= "OPEN" CURSOR ================= */
+  const cursor = $('#cursor');
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce){
+    let cx = 0, cy = 0, tx = 0, ty = 0;
+    addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; }, { passive: true });
+    $$('.project').forEach(p => {
+      p.addEventListener('pointerenter', () => cursor.classList.add('on'));
+      p.addEventListener('pointerleave', () => cursor.classList.remove('on'));
+    });
+    (function loop(){
+      cx += (tx - cx) * .2; cy += (ty - cy) * .2;
+      cursor.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)';
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  /* ================= CONTACT FORM ================= */
+  const form = $('#contactForm');
+  const rules = {
+    name:    v => v.trim().length >= 2 || 'Пожалуйста, укажите имя',
+    email:   v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || 'Проверьте адрес электронной почты',
+    message: v => v.trim().length >= 10 || 'Расскажите чуть подробнее — от 10 символов'
+  };
+  function validate(el){
+    const rule = rules[el.name];
+    if (!rule) return true;
+    const res = rule(el.value);
+    const ok = res === true;
+    const field = el.closest('.field');
+    field.classList.toggle('invalid', !ok);
+    $('.err', field).textContent = ok ? '' : res;
+    el.setAttribute('aria-invalid', String(!ok));
+    return ok;
+  }
+  $$('input, textarea', form).forEach(el => {
+    el.addEventListener('blur', () => { if (el.value) validate(el); });
+    el.addEventListener('input', () => { if (el.closest('.field').classList.contains('invalid')) validate(el); });
+  });
+
+  const toast = $('#toast');
+  let toastTimer;
+  function showToast(title, msg){
+    $('#toast-t').textContent = title;
+    $('#toast-m').textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, 6000);
+  }
+  function hideToast(){ toast.classList.remove('show'); }
+  $('#toast-x').addEventListener('click', hideToast);
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const fields = $$('input[name], textarea[name]', form);
+    const results = fields.map(validate);
+    if (results.includes(false)){
+      const bad = fields.find(f => f.closest('.field').classList.contains('invalid'));
+      bad && bad.focus();
+      return;
+    }
+    const btn = $('.btn', form), label = $('.btn-t', btn);
+    const name = $('#f-name').value.trim().split(' ')[0];
+    btn.disabled = true; label.textContent = 'Отправляем…';
+    setTimeout(() => {
+      form.reset();
+      $$('.field', form).forEach(f => f.classList.remove('invalid'));
+      btn.disabled = false; label.textContent = 'Отправить';
+      showToast('Сообщение отправлено', 'Спасибо, ' + name + '! Отвечу в течение двух рабочих дней.');
+    }, 1300);
+  });
+})();
+</script>
+</body>
+</html>
